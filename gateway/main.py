@@ -27,12 +27,6 @@ async def reenviar(request: Request, destino: str) -> Response:
                         media_type="application/json")
     return Response(r.content, status_code=r.status_code, media_type="application/json")
 
-
-@app.get("/")
-def home():
-    return {"message": "Bienvenido a la Pokedex API (microservicios)"}
-
-
 @app.get("/health")
 async def health():
     estado = {}

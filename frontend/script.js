@@ -1,5 +1,5 @@
 // Cambia a la URL de tu gateway en Render al desplegar
-const API_URL = "http://localhost:8000";
+const API_URL = ""; // gateway y frontend comparten dominio HTTPS
 
 let pokemonActualId = null;
 
@@ -85,9 +85,18 @@ async function cargarRanking() {
     const res = await fetch(`${API_URL}/api/ranking`);
     const data = await res.json();
     const ol = document.getElementById("ranking");
-    ol.innerHTML = data.length
-      ? data.map(r => `<li>${r.jugador}: ${r.aciertos}/${r.intentos}</li>`).join("")
-      : "<li>Aún no hay jugadores</li>";
+    ol.replaceChildren();
+    if (!data.length) {
+      const item = document.createElement('li');
+      item.textContent = 'Aún no hay jugadores';
+      ol.appendChild(item);
+    } else {
+      data.forEach(r => {
+        const item = document.createElement('li');
+        item.textContent = `${r.jugador}: ${r.aciertos}/${r.intentos}`;
+        ol.appendChild(item);
+      });
+    }
   } catch (e) { console.error("Error ranking:", e); }
 }
 document.addEventListener("DOMContentLoaded", cargarRanking);

@@ -68,3 +68,9 @@ async def ranking(request: Request):
 @app.get("/api/historial/{jugador}")
 async def historial(jugador: str, request: Request):
     return await reenviar(request, f"{GAME_URL}/historial/{jugador}")
+
+
+# Azure: la misma aplicacion sirve los archivos del frontend.
+# Registrar este mount AL FINAL para no interceptar /api ni /health.
+from fastapi.staticfiles import StaticFiles
+app.mount('/', StaticFiles(directory='/app/frontend', html=True), name='frontend')

@@ -1,0 +1,10 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY pokemon-service/ /app/pokemon-service/
+COPY game-service/ /app/game-service/
+COPY gateway/ /app/gateway/
+COPY frontend/ /app/frontend/
+COPY start-azure.sh /app/start-azure.sh
+RUN pip install --no-cache-dir -r /app/pokemon-service/requirements.txt -r /app/game-service/requirements.txt -r /app/gateway/requirements.txt
+EXPOSE 8000
+CMD ["sh", "/app/start-azure.sh"]

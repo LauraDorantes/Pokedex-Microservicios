@@ -1,0 +1,8 @@
+ATENCION: Este Dockerfile.azure es una adaptacion de demostracion educativa.
+Conserva los tres procesos FastAPI (gateway, pokemon-service, game-service),
+pero los ejecuta en UN solo contenedor para reducir complejidad y costos.
+Cada servicio mantiene una base SQLite propia, EFIMERA.
+Con escala a cero/reinicio se puede perder el ranking y partidas.
+NO se usa el docker-compose.yml original ni sus passwords de ejemplo.
+Escalar: minimo 0, maximo 1, puerto 8000, ingress externo HTTPS.
+No afirmar que es una implementacion persistente de 5 contenedores/PostgreSQL.
